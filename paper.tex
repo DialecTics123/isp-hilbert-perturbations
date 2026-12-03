@@ -1,0 +1,749 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,textwidth=150mm,textheight=235mm,centering]{geometry}
+\usepackage{lmodern}
+\pdfinfo{/Title (Cyclic roots, spectra and perturbations of Hilbert-space operators)
+ /Author (AI-Generated Open Draft; initiated by Dialectics / @DialecTics123, no authorship claimed)
+ /Subject (Unverified AI-generated proposed proofs in operator theory; open handover under CC BY 4.0)}
+\newcommand{\sourcelink}[2]{\leavevmode
+  \pdfstartlink attr {/Border [0 0 0]} user
+    {/Subtype /Link /A << /S /URI /URI (\pdfescapestring{\detokenize{#1}}) >>}%
+  #2\pdfendlink}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}{Proposition}[section]
+\theoremstyle{definition}
+\newtheorem{problem}{Problem}[section]
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.6em}
+\title[Cyclic roots, spectra and perturbations]{Cyclic roots, spectra and perturbations\\ of Hilbert-space operators}
+\author[AI-Generated Open Draft]{AI-Generated Open Draft}
+\thanks{Initiated and coordinated by Dialectics (\sourcelink{https://github.com/DialecTics123}{\texttt{@DialecTics123}}, non-specialist); generated and cross-checked by AI agents (Codex and Gemini). Not yet verified by a human mathematician or formalized in Lean~4. Released openly at \sourcelink{https://github.com/DialecTics123/isp-hilbert-perturbations}{\texttt{github.com/DialecTics123/isp-hilbert-perturbations}} under CC~BY~4.0 with no claim of personal authorship or academic priority; see Section~\ref{sec:provenance}.}
+\date{3 December 2026}
+\subjclass[2020]{Primary 47A15; Secondary 47A55, 47A10}
+\keywords{Invariant subspace, quasinilpotent operator, rank-one perturbation, cyclic root, operator ideal}
+\begin{document}
+\begin{abstract}
+Using the finite-block construction of Claude (Anthropic), we show that every admissible output of its concrete replication tower has spectrum $\{0\}$. A single choice of base operator gives, for each $r\ge2$, a transitive cyclic root whose $r$th power is an orthogonal sum of $r$ identical copies of the base. For the square this gives a negative answer to questions of Halmos and Pearcy. Every nonzero rank-one perturbation of the selected operators has infinitely many nonzero eigenvalues and an invariant half-space, whereas a complex line of rank-two perturbations consists of similar operators. The cyclic roots have distance exactly $1/2$ from the essentially seminormal operators, and admit finite nilpotent block models with any prescribed singular-value error envelope.
+\end{abstract}
+\maketitle
+
+\section{Introduction and main results}\label{sec:intro}
+If an operator has a nontrivial invariant subspace, its square leaves the same subspace invariant. Halmos asked about the converse and recorded Pearcy's question in which the square even has a reducing subspace \cite[p.~898]{Halmos}. We use the replication on Hilbert space in \cite{Anthropic} to construct examples for these questions and to determine the spectrum forced by the tower itself.
+
+Throughout, $H=\ell^2(\mathbb N;\mathbb C)$, and all invariant subspaces are closed and linear. Write $\operatorname{Lat}(T)$ for their lattice. An operator is \emph{transitive} if this lattice consists of $0$ and the entire space. Equivalently, the linear span of the orbit of every nonzero vector is dense. A subspace reduces $T$ if its orthogonal projection commutes with $T$. A half-space has infinite dimension and infinite codimension. The inner product is linear in the first variable.
+
+\begin{theorem}[Transitive cyclic roots with reducible powers]\label{thm:roots}
+There is a transitive quasinilpotent operator $Q_*$ of norm one such that, for every integer $r\ge2$, the operator on $H^{\oplus r}$ given by
+\[
+ W_r(Y)(x_1,\ldots,x_r)=(x_2,\ldots,x_r,Yx_1),\qquad Y=Q_*,
+\]
+is transitive and $W_r(Q_*)^r=Q_*^{\oplus r}$. This power has a continuum of reducing half-spaces. If $W=W_2(Q_*)$ and $p(z)=az^2+bz+c$ with $a\ne0$, then $p(W)$ is transitive for $b\ne0$ and has a continuum of reducing half-spaces for $b=0$. Both $W_2(Q_*)$ and $W_2(-Q_*)$ are transitive. The base $Q_*$ has no bounded $r$th root on $H$ for any $r\ge2$.
+\end{theorem}
+
+The choice of $Q_*$ precedes the choice of $r$ and may also satisfy Theorems~\ref{thm:rank} and \ref{thm:distance}. The following assertion concerns the wider family specified by the concrete construction in Sections~2--4 of \cite{Anthropic}.
+
+\begin{theorem}[Intrinsic quasinilpotency]\label{thm:tower}
+For every admissible run of the concrete replication tower, including the zero-padding modification used here, its norm limit $T$ has spectrum $\{0\}$. If $d_n=\dim K_n$ and $\alpha_n=\|T_n^{d_n-1}\|^{1/d_n}$, then
+\[
+ 0<\alpha_1<1/16,\qquad
+ \alpha_n\le\alpha_{n-1}^{4/3}\ (n\ge2),\qquad
+ \|T^{d_n}\|^{1/d_n}\le\alpha_n\ (n\ge1).
+\]
+Every scalar multiple of $T$ has powers tending to zero in norm. For each fixed rank-one $F\ne0$, all but at most one nonzero complex number $\lambda$ give $T+\lambda F$ infinitely many distinct nonzero eigenvalues and an invariant half-space.
+\end{theorem}
+
+\begin{theorem}[Rank-one instability and minimal type]\label{thm:rank}
+For $Y=Q_*$ and for each $Y=W_r(Q_*)$, every nonzero rank-one perturbation $Y+F$ has infinitely many distinct nonzero eigenvalues accumulating at zero and has an invariant half-space. There exists a fixed rank-two $G$ such that $Y+sG$ is similar to $Y$ for every $s\in\mathbb C$. More generally, suppose $S$ is quasinilpotent and
+\[
+ \log\max_{|z|=R}\|(I-zS)^{-1}\|=o(R)\qquad(R\longrightarrow\infty).
+\]
+Then $S$ has a nontrivial invariant subspace if and only if $S+F$ is quasinilpotent for some rank-one $F\ne0$.
+\end{theorem}
+
+Let $\pi$ be the quotient by the compact operators. Let $\mathcal H_+$ consist of those $S$ with $\pi(S)^*\pi(S)\ge\pi(S)\pi(S)^*$, put $\mathcal H_-=(\mathcal H_+)^*$, and let $\mathcal E=\mathcal H_+\cap\mathcal H_-$. Distances use the operator norm. Write $s_k$ for the $k$th singular value in nonincreasing order, starting with $k=1$.
+
+\begin{theorem}[Singular-value envelopes and distances]\label{thm:distance}
+For every sequence $\omega_k>0$, the common $Q_*$ may be chosen with orthogonal sums $B'_j$ of finite nilpotent matrices such that
+\[
+ \sigma(B'_j)=\{0\},\qquad
+ s_k(Q_*-B'_j)\le2^{-j}\min(\omega_k,2^{-k})\quad(j,k\ge1).
+\]
+The same envelope holds for $W_r(Q_*)-W_r(B'_j)$; the second operator is again an orthogonal sum of finite nilpotent blocks with spectrum $\{0\}$. Every noncompact quasinilpotent operator has positive distance from $\mathcal H_+\cup\mathcal H_-$. For the selected norm-one base,
+\[
+ \frac{49}{101}\le\operatorname{dist}(Q_*,\mathcal H_+\cup\mathcal H_-)
+ \le\operatorname{dist}(Q_*,\mathcal E)\le\tfrac12 .
+\]
+Both distances of the base can be made arbitrarily close to $1/2$. For each $W_r(Q_*)$ both distances equal $1/2$.
+\end{theorem}
+
+\paragraph{Conditional status and non-specialist disclaimer.}
+We use the paper version of \cite[Sections 2--5]{Anthropic}, including the identities in the finite-block construction and its norm-limit estimates. The proofs below concern this specified realization. The upstream Lean development \cite{Lean} verifies the original existence theorem and documents differences in the limiting construction. Theorems~\ref{thm:roots}--\ref{thm:distance} are AI-generated paper proofs cross-checked by separate AI agents, without independent line-by-line verification by a human specialist or a Lean~4 formalization of their own; they should be read as proposed proofs open to expert audit, correction and formalization. Full provenance, AI disclosures and the open no-authorship handover policy appear in Section~\ref{sec:provenance}.
+
+\section{The replication tower and synchronized envelopes}\label{sec:tower}
+
+\subsection{Finite blocks and estimates}
+A block $(K,t)$ of dimension $d$ consists of a Hilbert space and a
+contraction with a cyclic vector $e$ such that $t^d=0$. In particular,
+$t^{d-1}e\ne0$. Put $I(t)=t^2\mathbb C[t]$ and let $I_1(t)$ be its
+closed unit ball. For $d\ge3$ every $A\in I_1(t)$ is uniquely
+$A=t^2p_A(t)$ with $p_A(z)=\sum_{i<d-2}c_i z^i$. Let $L(t)$ be the
+maximum of $1$ and $\sup_{A\in I_1(t)}\sum_i(i+1)|c_i|$; take
+$L(t)=1$ if $I(t)=0$. If $q_A(z)=z^2p_A(z)$ and $X,Y$ are
+contractions, telescoping powers gives
+$\|q_A(X)-q_A(Y)\|\le 2L(t)\|X-Y\|$.
+
+We record the construction of \cite[Sections 2--5]{Anthropic}.
+Given $\tau>0$ with $\|t\|+\tau\le1$, there are $D\ge2d+1$ and
+multipliers $u_0=-1$, $u_{D-1}=1$, $|u_j|\le\tau$ for $0<j<D-1$,
+such that $\prod_j(1-u_jz)\equiv1\pmod{z^d}$. Extra zero
+multipliers may be inserted between the endpoints. Write $[b]_j$ for
+the vector supported in slot $j$ of $K^D$ with value $b$. For
+$0\le i<d$, $0\le j<D$ and $v_{-1}=0$, set
+\[
+ x=t^{\oplus D},\qquad (yv)_j=u_jtv_j+\tau v_{j-1},
+ \qquad g_{ij}=x^iy^j[e]_0 .
+\]
+The operators $x,y$ commute. The $g_{ij}$ form a basis and $y^D=0$.
+Define $Rg_{d-1,j}=g_{0,j+1}$, with $g_{0,D}=0$, and
+$Rg_{ij}=0$ for $i<d-1$. The proof of the step lemma allows
+\emph{every} $\varepsilon>0$ with $\varepsilon\|R\|\le\tau$ once
+$D,u_j,R$ are fixed. For $S=x+\varepsilon R$ the vector $[e]_0$
+generates one nilpotent chain of length $q=dD$, and $S^d=\varepsilon y$.
+The first slot of every vector in $\operatorname{ran}S^{d^2}$ is zero;
+the last slot subspace lies in
+$\ker S^{d^2}=\operatorname{ran}S^{q-d^2}$.
+
+Define $V^-v=\sqrt2\,v_0$ and $V^+v=\sqrt2\,v_{D-1}$.
+For $\|v\|,\|w\|\le2$ with $\|V^-v\|,\|V^+w\|\ge1/2$ the
+step lemma gives some $A\in I_1(S)$ with
+$\operatorname{Re}\langle Av,w\rangle\ge\mu$, where $\mu>0$
+depends on the completed step. For all $A_\pm\in I_1(t)$ it also
+gives $B\in I_1(S)$ within $24L(t)\tau$ in norm of the operator acting
+as $A_-$ on the first slot, as $A_+$ on the last, and as zero elsewhere.
+These are respectively the reach and splitting estimates.
+
+Start with $K_0=\mathbb C$, $T_0=0$, $\tau_0=\mu_0=1$. Write
+$d_n=\dim K_n$ and $L_n=L(T_n)$. At level $n$ choose
+\[
+ 0<\tau_{n+1}\le\tau_n/2,\qquad
+ \gamma_{n+1}:=24L_n\tau_{n+1}
+       \le 2^{-n-3}\min_{0\le i\le n}\mu_i .
+ \tag{2.1}
+\]
+Apply the step with $\tau=\tau_{n+1}$ to obtain
+$K_{n+1}=K_n^{D_{n+1}}$, $T_{n+1}=S$ and then $\mu_{n+1}$.
+An additional finite list of positive upper bounds on $\tau_{n+1}$
+is permitted, including those in Section~3. Identify $b\in K_n$
+with $([b]_0+[b]_{D_{n+1}-1})/\sqrt2$. Both $V^-$ and $V^+$ fix
+the embedded vector, and
+$\tfrac12(\|V^-v\|^2+\|V^+v\|^2)\le\|v\|^2$.
+Let $H$ be the completion of the union and $P_n$ the orthogonal
+projection onto $K_n$. Repeated orthogonal replication gives an
+isometric unital $*$-embedding $A\mapsto\widehat A$ of each
+$\mathcal B(K_n)$ into $\mathcal B(H)$. Since
+$\|\widehat T_{n+1}-\widehat T_n\|\le\tau_{n+1}$, there is a contraction
+$T$ satisfying
+\[
+ \|T-\widehat T_n\|\le 2\tau_{n+1}.
+ \tag{2.2}
+\]
+The invariant-subspace argument of \cite[Section 5]{Anthropic} gives
+$\operatorname{Lat}(T)=\{0,H\}$ for these choices.
+
+\subsection{Intrinsic quasinilpotency}
+\begin{proof}[Proof of Theorem~\ref{thm:tower}]
+Write $\alpha_n=\|T_n^{d_n-1}\|^{1/d_n}$ for $n\ge1$. At the first
+step $d_0=1$ and $T_0=0$, so $R=\tau_1 S_{D_1}$, where $S_D$ is the
+truncated forward shift on $D$ slots. Thus $\varepsilon_1\le1$.
+By (2.1), $\tau_1\le1/192$, and $d_1=D_1\ge3$ gives
+$0<\alpha_1\le192^{-2/3}<1/16$.
+
+At step $n\ge2$, abbreviate $d=d_{n-1}\ge3$, $t=T_{n-1}$,
+$\alpha=\alpha_{n-1}$, $D=D_n$ and $\tau=\tau_n$. The contraction
+$t^{d-1}/\|t^{d-1}\|$ in $I_1(t)$ gives
+$L(t)\ge(d-2)\alpha^{-d}$. Equation (2.1) therefore yields
+$\tau\le\alpha^d/384$. Normalize the cyclic vector $e$ to norm one;
+this rescales all $g_{ij}$ by the same factor and leaves $R$ unchanged.
+Applying $R$ to $[t^{d-1}e]_0$ gives $-[te]_0+\tau[e]_1$; hence $\|R\|$ is at least
+$\tau/\|t^{d-1}\|$. Hence $\varepsilon_n\le\alpha^d$.
+The multiplier identity also gives a lower bound on the growth of the
+blocks. Its linear and quadratic coefficients give
+$\sum_{j=1}^{D-2}u_j=0$ and $\sum_{1\le i<j\le D-2}u_i u_j=1$.
+Thus $\sum_{j=1}^{D-2}u_j^2=-2$, which implies $D\ge 2+2/\tau^2$.
+
+To estimate the highest surviving power, identify $K^D$ with
+$\mathbb C^D\otimes K$ and write
+$y=U\otimes t+\tau J\otimes I$, where $U=\operatorname{diag}(u_j)$
+and $J=S_D$. Both slot matrices are contractions. In the expansion of
+$y^{D-1}$ every word containing $j$ copies of $U\otimes t$ has old-block
+factor $t^j$. Words with $j\ge d$ vanish, and every remaining word has
+norm at most $\tau^{D-d}$. Counting at most $2^{D-1}$ words and using
+$S^d=\varepsilon_n y$ and $\|S\|\le1$, we obtain
+\[
+ \|S^{dD-1}\|\le \varepsilon_n^{D-1}2^{D-1}\tau^{D-d}
+ \le \frac{2^{D-1}}{384^{D-d}}\,\alpha^{d(2D-d-1)}
+ \le \alpha^{4dD/3}.
+ \tag{2.3}
+\]
+Indeed $D\ge2d+1$ and $d\ge3$ imply $D-d\ge D/2$ and
+$2D-d-1\ge4D/3$. The alternative count by slots gives the same decay:
+write $y=A+Z$ with $A$ equal to $-t,+t$ on the two endpoints and
+zero in the middle. The operator $Z$ sends the first slot into the
+middle, leaves the middle-plus-last subspace invariant, and kills the
+last slot. The interior multipliers and the shift give $\|Z\|\le2\tau$.
+Hence $ZA^iZ=0$ for $i\ge1$ and $A^d=0$.
+The surviving words are among $A^b Z^{D-1-a-b}A^a$, $0\le a,b<d$,
+giving $\|y^{D-1}\|\le d^2(2\tau)^{D-2d+1}$.
+Induction in (2.3) gives
+$\alpha_n\le\alpha_{n-1}^{4/3}$ and $\alpha_n\to0$.
+Finally apply the bound on $L(T_n)$ at step $n+1$ and telescope the
+$d_n$th powers of $T$ and $\widehat T_n$ in (2.2):
+\[
+ \|T^{d_n}\|\le 2d_n\tau_{n+1}
+ \le \frac{2d_n\,2^{-n-3}}{24(d_n-2)}\,
+       \|T_n^{d_n-1}\|\le\alpha_n^{d_n}.
+\]
+Taking roots proves $r(T)=0$ and $\sigma(T)=\{0\}$.
+\end{proof}
+This proof uses the explicit matrices in the step lemma, including the
+identity for $R[t^{d-1}e]_0$. The estimate along the block dimensions
+alone does not decide whether the resolvent of a given run has minimal
+exponential type. Below we impose bounds at every large exponent.
+Every scalar multiple of $T$ has powers tending to zero in norm and hence
+has no dense orbit. This also follows from the spectral obstruction of \cite{Kitai}.
+
+\subsection{Prescribed powers and the normalized first block}
+Given any positive sequence $(b_k)_{k\ge1}$, one can choose a tower
+with $\|T^k\|\le b_k$ for every $k\ge1$. Maintain
+$\|t^k\|<b_k$ at each finite stage, starting with zero. Once $D,R$
+are fixed, $\|(x+\varepsilon R)^k\|\to\|t^k\|$ as
+$\varepsilon\downarrow0$. Only $1\le k<dD$ require a choice, since
+all higher powers vanish. A single strictly positive $\varepsilon$
+meets these finitely many bounds and $\varepsilon\|R\|\le\tau$.
+The next $\mu$ is determined afterwards. Norm convergence in (2.2)
+gives the non-strict bounds in the limit.
+
+For the simultaneous assertions of Theorems~\ref{thm:roots}
+and~\ref{thm:distance}, take $a=\tau_1=1/800$, $D_1=5$ and
+$\varepsilon_1=1$, so $T_1=aS_5$ and $24a<1/32$. At every step
+insert enough zero multipliers that $D\ge3d+1$. Fix $0<h\le1/100$
+and take $\tau_2\le ha/2$. Calling the unnormalized limit $X$ and
+$V=\widehat{aS_5}$, we have
+\[
+ \|X-V\|\le ha,\qquad (1-h)a\le\|X\|\le(1+h)a,\qquad Q_*:=X/\|X\|.
+ \tag{2.4}
+\]
+Put $c=(1-h)a$. At every subsequent step keep
+$\|T_m^k\|<c^k e^{-k^2}$ for $k\ge5$ by the preceding argument:
+the first block has zero powers in this range. Hence $\|Q_*\|=1$
+and $\|Q_*^k\|\le e^{-k^2}$ for $k\ge5$. An arbitrary prescription
+starting at $k=1$ above uses its own first block.
+
+\subsection{Singular values and finite cuts}
+Let $(\omega_k)_{k\ge1}$ be the prescribed positive sequence. Define
+$\eta_k=\min(2^{-k},\omega_1,\ldots,\omega_k)$,
+$r_m=\sum_{i=1}^m d_i$ and $r_0=0$. At step $m\ge2$, after fixing
+$d_m,R_m$ and before choosing $\varepsilon_m$, add the condition
+\[
+ \|F_m\|=\varepsilon_m\|R_m\|\le c\,2^{-m-1}\eta_{r_m}.
+ \tag{2.5}
+\]
+Here $F_m=T_m-T_{m-1}^{\oplus D_m}$ on $K_m$ and is zero on
+$K_m^\perp$, so $\operatorname{rank}F_m\le d_m$. This norm bound and
+the power bounds are compatible for the same $\varepsilon_m$.
+
+For $j\ge1$ define $B_j$ on $K_j$ as $T_j$, and on
+$K_m\ominus K_{m-1}$, $m>j$, as the restriction of
+$T_{m-1}^{\oplus D_m}$. The old subspace is the tensor product of
+the old block with a fixed line in the slot factor; the complementary
+summand therefore carries $D_m-1$ copies of $T_{m-1}$. Induction on
+$n\ge j$ shows that $B_j+\sum_{j<m\le n}F_m$ agrees with $T_n$ on
+$K_n$. On the dense union of the levels one can let $n$ tend to infinity:
+(2.2) gives $\widehat T_n\to X$ and the correction
+series converges in norm by (2.5). With $B'_j=B_j/\|X\|$ this yields
+\[
+ Q_*-B'_j=\sum_{m>j}F_m/\|X\|,\qquad
+ \|(B'_j)^k\|\le e^{-k^2}\quad(k\ge5).
+ \tag{2.6}
+\]
+Thus $B'_j$ is an orthogonal sum of finite-dimensional nilpotents
+with spectrum $\{0\}$ even as an infinite direct sum.
+
+For $r_{m-1}<k\le r_m$ and $m>j$, the terms of (2.6) with index
+$i<m$ have total rank at most $r_{m-1}<k$. The approximation
+formula for singular values bounds $s_k(Q_*-B'_j)$ by the norm of the
+tail, at most $2^{-m}\eta_{r_m}\le2^{-j}\eta_k$. For $m\le j$ the
+whole sum has norm at most $2^{-j-1}\eta_{r_{j+1}}\le2^{-j}\eta_k$.
+In particular $s_k(Q_*-B'_j)\le2^{-j}\omega_k$ simultaneously for
+all $j,k$, and $\|Q_*-B'_j\|_1\le2^{-j}$ since $\eta_k\le2^{-k}$.
+
+As $P_j$ reduces $B'_j$,
+$\|[P_j,Q_*]\|_1\le2\|Q_*-B'_j\|_1\to0$, giving zero
+trace-class quasicentral modulus in the sense of \cite{Voiculescu}.
+One may require domination of any prescribed finite-dimensional
+$E\subset H$. Since $P_j|_E$ converges uniformly to the inclusion, the
+principal angles between $P_jE$ and $E$ tend to zero. Rotate along
+the principal planes to obtain unitaries $U_j$, equal to the identity
+off $E+P_jE$, with $U_j(P_jE)=E$ and $\|U_j-I\|\to0$.
+Then $\|U_j-I\|_1\le2\dim(E)\|U_j-I\|\to0$, and
+$E=U_j(P_jE)\subset U_jK_j$. The projections $U_jP_jU_j^*$ thus
+dominate the projection onto $E$ and their commutators with $Q_*$
+still tend to zero in trace norm.
+
+\section{Cyclic roots with reducible powers}\label{sec:roots}
+
+We prove Theorem~\ref{thm:roots}. The square case concerns the two questions on p.~898 of \cite{Halmos}, including the question attributed there to Pearcy. The matrix $W_2(Y)$ was studied by Foia\c{s}, Jung, Ko and Pearcy \cite{FJKP}. We use the same matrix and select its lower-left entry. On $\ell^1$ Read constructed a transitive operator all of whose positive powers are transitive, and another whose powers of order at least two are all intransitive \cite{Read}. Troitsky studied the commutation of the square with a nontrivial projection \cite{Troitsky}. The result of Gallardo-Guti\'errez and Read for all nonconstant analytic germs also concerns $\ell^1$ \cite{Gallardo}. Here transitivity means that every nonzero vector has dense polynomial orbit. Ansari proved that a hypercyclic vector remains hypercyclic for every positive power \cite{Ansari}.
+
+Write $\operatorname{diag}_r(A)=A^{\oplus r}$ and $W_r(Y)(x_1,\ldots,x_r)=(x_2,\ldots,x_r,Yx_1)$. Denote by $X$ the norm limit of the replicated blocks before normalization. We first choose a single tower for all finite $r$. Inner products are linear in the first argument.
+
+\subsection{Finite-level reach on a single nilpotent chain}
+
+Suppose that the old block has dimension $d$. In the multiplier construction of \cite[Lemma 3.1]{Anthropic}, insert $3d$ zero multipliers in place of $2d-1$. They do not affect the product in the multiplier congruence. The number of copies is $D=\nu(d-1)+3d+2$, including $D=5$ when $d=1$. For $q=dD$ we have $q\ge 2d^2+2$ and $q-d^2\ge 2d^2+1$. Let $S$ be the resulting cyclic nilpotent on $K^D$ with cyclic vector $e_S$. By \cite[Lemma 3.2(b), proof]{Anthropic}, every vector in $\operatorname{ran} S^{d^2}$ vanishes in slot zero, and the entire last slot belongs to $\ker S^{d^2}=\operatorname{ran} S^{q-d^2}$. Write $V^-v=\sqrt2\,v_0$ and $V^+v=\sqrt2\,v_{D-1}$, and use the same symbols for the coordinatewise maps on an orthogonal sum.
+
+Fix $r\ge2$ and put $U=W_r(S)$. Since $U^r=\operatorname{diag}_r(S)$, the first $rq$ iterates, starting with exponent zero, of $(0,\ldots,0,e_S)$ run through a copy of $S^j e_S$, $0\le j<q$, in every coordinate. They form a basis, and $U^{rq}=0$. If $v\ne0$ and $t=\max\{j:v\in\operatorname{ran}U^j\}$, the single chain gives $\mathbb C[U]v=\operatorname{ran}U^t$ since in its cyclic representation $v=U^t h(U)(0,\ldots,0,e_S)$ the factor $h(U)$ is invertible ($h(0)\ne0$). Suppose that some component of $v$ has a nonzero first slot. Then $t<rd^2$. A target $y$ whose components are supported in their last slots belongs to $\operatorname{ran}U^{r(q-d^2)}$. Consequently
+
+\[
+t+2r\le rd^2-1+2r\le r(q-d^2),
+\qquad y\in U^{2r}\mathbb C[U]v .
+\]
+
+Separate the powers of a polynomial attaining $y$ according to their residues modulo $r$. Their exponents are at least $2r$, so there are operators $A_\ell\in I(S)=S^2\mathbb C[S]$ such that
+
+\[
+y=\sum_{\ell=0}^{r-1} U^\ell\operatorname{diag}_r(A_\ell)v .
+\]
+
+Consider the compact set of pairs with $\|v\|,\|w\|\le2$ and $\|V^-v\|,\|V^+w\|\ge1/\sqrt2$. It is nonempty: take $v=w$ supported in one coordinate with the same unit vector divided by $\sqrt2$ in the two endpoint slots. Let $y$ be the projection of $w$ onto all its last slots. Then $\operatorname{Re}\langle y,w\rangle=\|y\|^2\ge1/4$. Divide the coefficients above by $\max(1,\max_\ell\|A_\ell\|)$. They now belong to the closed unit ball $I_1(S)$ and the pairing remains strictly positive. Its maximum over $I_1(S)^r$ is continuous in $(v,w)$ by joint continuity and compactness. At tower level $n$, denote the strictly positive minimum of these maxima by $\mu_n^{(r)}$. Only the operators $A_\ell$ have been bounded here; the representing polynomial coefficients may depend on the level.
+
+For $r=2$ there is also a determinant proof. Write $v_i=f_i(S)e_S$, using $f_i=z^q$ for a zero component. Some $f_i$ has order at zero below $d^2$. The coefficient matrix and its determinant are
+
+\[
+M(z)=\begin{pmatrix}f_1&f_2\\ f_2&zf_1\end{pmatrix},
+\qquad \det M=zf_1^2-f_2^2=z^h u(z),\quad u(0)\ne0 .
+\]
+
+The orders of the two determinant terms have opposite parity, so $h\le2d^2-1$. Each target component is $S^{h+2}p_i(S)e_S$ because $q-d^2\ge h+2$. Multiplying $(p_1,p_2)^{\mathsf T}$ by $z^2 u^{-1}\operatorname{adj}M$ modulo $z^q$ gives two coefficients in $(z^2)$; multiplication by $M$ recovers the target. These two coefficients attain the prescribed target.
+
+\subsection{A single choice of parameters}
+
+At level $n$ retain the original scalar reach constant and the constants $\mu_n^{(r)}$ for $2\le r\le n$. Let $m_0=1$ and let $m_n$ be the minimum of $1$ and all constants retained through level $n$. Each minimum is over a finite set of positive numbers. Having fixed $L_n=L(T_n)\ge1$, impose
+
+\[
+0<\tau_{n+1}\le\tau_n/2,\qquad
+\gamma_{n+1}=24L_n\tau_{n+1}\le \frac{2^{-n-5}}{n+1}m_n.
+\]
+
+The first step permits $\tau_1=1/800$ since $24/800<1/32$. All subsequent upper bounds on $\tau$ can be imposed simultaneously. At each step the power and singular-value bounds used in Theorems~\ref{thm:rank} and~\ref{thm:distance} restrict the positive link parameter after the new dimension has been chosen and before the new reach constants are taken. Thus the choices are compatible. For each fixed $r\ge2$ and $n\ge r$, summing the geometric series and using $m_i\le\mu_n^{(r)}$ for $i\ge n$ gives
+
+\[
+\sum_{j>n}\gamma_j\le \frac{2^{-n-4}}{n+1}\mu_n^{(r)}
+\le\frac{\mu_n^{(r)}}{16r}.
+\]
+
+The original scalar estimates hold as well, and $X$ is transitive by \cite[Section 5]{Anthropic}. It is quasinilpotent by Theorem~\ref{thm:tower}. In particular, $X\ne0$.
+
+\subsection{Averaging and multiplication across levels}
+
+Fix $r\ge2$. Suppose $W_r(X)$ has a nontrivial closed invariant subspace. Choose a unit vector $\xi$ in it and a unit vector $\zeta$ in its orthogonal complement. Then $\langle P(W_r(X))\xi,\zeta\rangle=0$ for every polynomial $P$. Write $P_i$ for the orthogonal projection onto $K_i$, also acting coordinatewise. Fix $n\ge r$ so large that $a=P_{n-1}\xi$, $b=P_{n-1}\zeta$ approximate the respective vectors to within $1/64$. Put $v=P_N\xi$, $w=P_N\zeta$ for $N\ge n$.
+
+For $s\in\{-,+\}^{N-n}$ set $V^s=V_{n+1}^{s_{n+1}}\cdots V_N^{s_N}$, with the identity for the empty product. The embedding at each step places equal copies divided by $\sqrt 2$ in the two endpoint slots. Hence $V^sa=a$, $V^sb=b$, and the uniform average satisfies $\mathbb E_s\|V^sh\|^2\le\|h\|^2$ \cite[Eq.~(3)]{Anthropic}. The probability that $\|V^sv-a\|>1/16$ is at most $(16/64)^2=1/16$; the same bound holds for $\|V^sw-b\|$. On a set of probability at least $7/8$ both bounds hold with deviations at most $1/16$. There $\|V^sv\|,\|V^sw\|\le 1+1/16$ and
+
+\[
+\min\bigl(\|V_n^- V^sv\|,\|V_n^+ V^sw\|\bigr)
+\ge1-1/64-\sqrt2/16>1/\sqrt2 .
+\]
+
+On these fibres choose $A_{\ell,s}\in I_1(T_n)$ attaining a real pairing at least $\mu_n^{(r)}$ for $V^s v,V^s w$; set them to zero elsewhere. The mean of the real pairings is at least $7\mu_n^{(r)}/8$.
+
+For any one coefficient family $B_s\in I_1(T_n)$ define single-coordinate operators on $K_N$ by
+
+\[
+C_B=\mathbb E_s (V^s)^* B_s V^s,\qquad
+C_{T_n B}=\mathbb E_s (V^s)^* T_n B_s V^s,\qquad
+\rho_N=\sum_{n<j\le N}\gamma_j .
+\]
+
+Grouping by the last sign puts the two lower-level averages on the two endpoint slots and zero on all intermediate slots. In particular $\|C_B\|\le1$. Starting at $N=n$ with $B=B_s$, induction yields $B\in I_1(T_N)$ with $\|B-C_B\|\le\rho_N$: passing to the two endpoint approximants costs the maximum of their errors, and \cite[Lemma 3.2(c)]{Anthropic} adds at most $\gamma_N$. We also need
+
+\[
+\|T_N C_B-C_{T_n B}\|\le\sum_{n<j\le N}\tau_j\le\rho_N/24 .
+\]
+
+At $N=n$ the difference vanishes. At level $j$, left multiplication by $T_{j-1}\otimes I$ multiplies each lower-level endpoint average by $T_{j-1}$. Replacing the amplification by $T_j$ costs at most $\tau_j\|C_B\|\le\tau_j$, proving the estimate by induction. This estimate is needed exactly on those coordinates on which a power of the cyclic root passes through its lower-left block.
+
+Let $B_\ell$ be the approximant for $A_{\ell,s}$ and set
+
+\[
+M_N=\sum_{\ell=0}^{r-1} W_r(T_N)^\ell\operatorname{diag}_r(B_\ell),
+\qquad \|M_N\|\le r .
+\]
+
+In the averaged matrix on the $\ell$-th cyclic diagonal, the blocks are $C_{A_\ell}$ on the coordinates without a crossing and $C_{T_n A_\ell}$ on the coordinates with a crossing. Since $\ell<r$ there is at most one crossing. The norm of a single cyclic diagonal is the largest norm of its blocks, by permutation of the coordinates. Thus replacing one diagonal by its counterpart in $M_N$ costs at most $\rho_N+\rho_N/24\le2\rho_N$. Adding all diagonals gives
+
+\[
+\operatorname{Re}\langle M_Nv,w\rangle\ge 7\mu_n^{(r)}/8-2r\rho_N .
+\]
+
+\subsection{Passage to the limit and normalization}
+
+For each $B_\ell$ choose the standard polynomial $p_\ell(z)=z^2p_{B_\ell}(z)$ of \cite[Section 2]{Anthropic}. If hats denote replication to $H$, then $p_\ell(\widehat T_N)=\widehat B_\ell$. The bound $\|X-\widehat T_N\|\le2\tau_{N+1}$ and the coefficient estimate with $L_N=L(T_N)$ give
+
+\[
+\begin{aligned}
+\|p_\ell(X)-\widehat B_\ell\|&\le4L_N\tau_{N+1},\\
+\|Xp_\ell(X)-\widehat T_N\widehat B_\ell\|
+ &\le (4L_N+2)\tau_{N+1}\le\gamma_{N+1}.
+\end{aligned}
+\]
+
+Here $X$ and $\widehat B_\ell$ are contractions. Replication is isometric also on these block matrices, since it acts as an orthogonal sum of copies on every later finite level. Hence $\|\widehat M_N\|\le r$, and replacing all its cyclic diagonals by the corresponding limit operators costs at most $r\gamma_{N+1}$. The resulting operator is a polynomial in the cyclic root,
+
+\[
+P^{(N)}(W_r(X))=\sum_{\ell=0}^{r-1}W_r(X)^\ell p_\ell(W_r(X)^r).
+\]
+
+Put $\delta_N=\|\xi-v\|+\|\zeta-w\|$. Pairing $\widehat M_N$ against the projected vectors instead of $\xi,\zeta$ costs at most $r\delta_N$. The scheduled tail bound therefore gives
+
+\[
+\begin{aligned}
+\operatorname{Re}\langle P^{(N)}(W_r(X))\xi,\zeta\rangle
+&\ge 7\mu_n^{(r)}/8-2r\rho_N-r\gamma_{N+1}-r\delta_N\\
+&\ge 3\mu_n^{(r)}/4-r\delta_N .
+\end{aligned}
+\]
+
+With $n$ fixed we have $\delta_N\to0$, so the right side is eventually positive. This contradicts invariance. The tower was chosen before fixing $r$, hence the conclusion holds for every finite $r\ge2$ on the same tower.
+
+Let $c=1/\|X\|$, $Q_*=cX$, and choose $\beta$ with $\beta^r=c$. Direct multiplication gives
+
+\[
+J=\operatorname{diag}(1,\beta^{-1},\ldots,\beta^{-(r-1)})\otimes I_H,
+\qquad W_r(cX)=J^{-1}\bigl(\beta W_r(X)\bigr)J .
+\]
+
+Thus $W_r(Q_*)$ is transitive and has norm one. For $k=rm+\ell$ with $0\le\ell<r$, its power norm is at most $\max(\|Q_*^m\|,\|Q_*^{m+1}\|)$. The Gaussian tail chosen for $Q_*$ gives $\|W_r(Q_*)^k\|\le e^{-\lfloor k/r\rfloor^2}$ for all sufficiently large $k$. In particular each cyclic root is quasinilpotent and satisfies the growth assumption used for rank-one perturbations in Theorem~\ref{thm:rank}.
+
+\subsection{Reducing subspaces and quadratic polynomials}
+
+In the identification $H^{\oplus r}=\mathbb C^r\otimes H$, the $r$th power of $W_r(Q_*)$ is $I_r\otimes Q_*$. Every line $L\subset\mathbb C^r$ therefore gives a reducing half-space $L\otimes H$. These form a family of cardinality continuum. For any finite set of integers $k\ge2$, take $r$ a common multiple of them. For each of these $k$, $W_r(Q_*)^k$ preserves the coordinates in each residue class modulo $k$, as does its adjoint. Hence all the specified powers of this one operator admit reducing half-spaces.
+
+If $A\in\mathcal B(H)$ satisfied $A^r=Q_*$, the tuples $(x,Ax,\ldots,A^{r-1}x)$ would form a nonzero proper closed subspace invariant under $W_r(Q_*)$. Closedness follows by taking limits in the first coordinate; applying $W_r(Q_*)$ replaces $x$ by $Ax$. Thus $Q_*$ itself has no bounded $r$th root on $H$ for any $r\ge2$.
+
+Write $W=W_2(Q_*)$ and let $p(z)=az^2+bz+c$ with $a\ne0$. If $b\ne0$, then $p'(0)\ne0$ and the local inverse lemma (Lemma~\ref{lem:germ}) gives $\operatorname{Lat}p(W)=\operatorname{Lat}W=\{0,H\oplus H\}$. If $b=0$, then $p(W)=I_2\otimes(aQ_*+cI)$ admits all the reducing half-spaces just exhibited. Finally the diagonal unitary $J_0$ satisfies
+
+\[
+J_0=\operatorname{diag}(1,-i)\otimes I_H,\qquad
+J_0^{-1}(iW)J_0=
+\begin{pmatrix}0&I_H\\-Q_*&0\end{pmatrix}=W_2(-Q_*).
+\]
+
+Both $W_2(Q_*)$ and $W_2(-Q_*)$ are therefore individually transitive. For a general base, the equivalence in \cite[Section 3]{Contino} concerns the existence of a common nontrivial invariant subspace for the two matrices. This completes the proof of Theorem~\ref{thm:roots}.
+
+\section{Rank-one perturbations and rank-two similarity}\label{sec:rank}
+
+\subsection*{The scalar spectral equation}
+Let $S$ be a bounded quasinilpotent operator on $H$ and let
+$Fh=\varphi(h)u$, where $u\ne0$ and $\varphi$ is a nonzero bounded linear functional.
+The spectral radius formula gives an entire operator-valued function
+$(I-zS)^{-1}=\sum_{k\ge0}z^kS^k$. Set
+\[
+ g(z)=z\varphi((I-zS)^{-1}u)
+     =\sum_{k\ge0}\varphi(S^ku)z^{k+1}.
+\]
+For $\lambda\ne0$, write $R_\lambda=(\lambda I-S)^{-1}$. The factorization
+$\lambda I-S-\alpha F=(I-\alpha FR_\lambda)(\lambda I-S)$ gives
+\[
+ \lambda\in\sigma(S+\alpha F)
+ \quad\Longleftrightarrow\quad
+ \alpha g(1/\lambda)=1.
+\]
+Indeed, $L=FR_\lambda$ satisfies $L^2=\varphi(R_\lambda u)L$. If the scalar equation fails,
+$(I-\alpha L)^{-1}=I+\alpha L/(1-\alpha\varphi(R_\lambda u))$.
+If it holds, $R_\lambda u$ is a nonzero eigenvector. Thus the equation detects
+the entire nonzero spectrum \cite[Lemma 2.1 and Remark 2.2]{Tcaciuc}.
+
+Suppose $\operatorname{Lat}(S)=\{0,H\}$, writing $0$ for the zero subspace.
+Every nonzero vector is cyclic, since its closed polynomial orbit is invariant.
+Moreover $S$ is injective, since a nonzero vector in its kernel would span an invariant line.
+Consequently $g$ is transcendental: if its coefficients vanished eventually, $\varphi$
+would annihilate the polynomial orbit of $S^Nu\ne0$ for some $N$.
+By the great Picard theorem at infinity, for a fixed $F$ all but at most one
+nonzero $\alpha$ give infinitely many distinct nonzero eigenvalues.
+This applies to every tower output of Theorem~\ref{thm:tower}.
+We next remove the possible exception under a growth hypothesis.
+
+\subsection*{A single-amplitude criterion at minimal exponential type}
+Suppose that
+\begin{equation}\label{eq:rankminimal}
+ \log \max_{|z|=r}\|(I-zS)^{-1}\|=o(r)\qquad(r\to\infty).
+\end{equation}
+If $S$ has trivial invariant subspace lattice, then, for all $\alpha\ne0$,
+$h=1-\alpha g$ is a transcendental entire function with
+$\log \max_{|z|=r}|h(z)|=o(r)$. If $h$ had only finitely many zeros,
+Hadamard factorization for an entire function of order at most one would give
+$h(z)=P(z)\exp(bz+c)$ for a nonzero polynomial $P$ and $b,c\in\mathbb C$.
+For $b\ne0$ the logarithm of its modulus on the ray $bz=|b|r$ is
+$|b|r+O(\log r)$, contradicting the growth bound.
+For $b=0$ it is a polynomial, again a contradiction.
+Hence $g(z)=1/\alpha$ has infinitely many distinct solutions. None is zero,
+and their only possible accumulation is at infinity. Their reciprocals are
+isolated eigenvalues of $S+\alpha F$ with unique accumulation point zero.
+
+In every case above yielding infinitely many such eigenvalues, there is an
+invariant half-space (a closed subspace of infinite dimension and codimension).
+Split the eigenvalues into two infinite sets. From each eigenvalue choose one
+eigenvector, and take the closed linear span $M$ of the vectors from the first set.
+This is infinite dimensional and invariant. The Riesz projection at any eigenvalue
+of the second set kills $M$ and all the other selected eigenvectors, and fixes the
+eigenvector at that point. Applying these projections to finite linear combinations
+shows that the second set of vectors is linearly independent modulo $M$.
+
+Conversely, if $S$ has a proper nonzero closed invariant subspace $M$, choose
+$0\ne u\in M$ and $0\ne\varphi\in H^*$ annihilating $M$. Then $g=0$, so
+$\sigma(S+\alpha F)=\{0\}$ for every $\alpha$ by the spectral equation
+and nonemptiness of the spectrum. This implication only uses
+quasinilpotency. We have proved that under \eqref{eq:rankminimal}, $S$ has a
+nontrivial closed invariant subspace if and only if a single nonzero rank-one
+perturbation preserves quasinilpotency.
+
+\subsection*{Proof of Theorem~\ref{thm:rank} for the normalized tower}
+Put $S=Q_*$ from Section~\ref{sec:tower}. There is $C>0$ with
+$\|Q_*^k\|\le C e^{-k^2}$ for every $k\ge0$: the Gaussian tail starts at $k=5$,
+and the initial values include $\|Q_*^0\|=1$. For $r\ge2$,
+\[
+ \max_{|z|=r}\|(I-zQ_*)^{-1}\|
+ \le C\sum_{k\ge0}e^{-k^2}r^k
+ \le C' \exp((\log r)^2/4).
+\]
+The last bound follows by completing the square and using the uniform
+boundedness of $\sum_{k\in\mathbb Z}e^{-(k-t)^2}$ for real $t$.
+Thus \eqref{eq:rankminimal} applies simultaneously to every nonzero rank-one
+direction and every nonzero amplitude. It also applies to each fixed
+$W_r(Q_*)$ of Theorem~\ref{thm:roots}, since the cyclic-power formula gives
+$\|W_r(Q_*)^k\|\le C_r e^{-c_rk^2}$ for some $C_r,c_r>0$.
+
+For the rank-two assertion take $Y=Q_*$ or any $Y=W_r(Q_*)$. Fix $x\ne0$ and a nonzero bounded functional
+$\psi$ annihilating $\operatorname{span}\{x,Yx\}$. Set $Nh=\psi(h)x$.
+Then $N^2=NYN=0$. With $G=NY-YN$ we obtain the entire affine line
+\[
+ Y+sG=(I+sN)Y(I-sN),\qquad (I+sN)^{-1}=I-sN .
+\]
+The rank of $G$ is at most two. If it were zero, the line spanned by $x$
+would be invariant. Rank one is ruled out by the nonzero eigenvalues of
+$Y+G$ already proved. Thus $G$ has rank exactly two. The finite-rank similarity argument follows Tcaciuc \cite[Section 4]{Tcaciuc}. In contrast to $Q_*$,
+$Q_*\oplus Q_*$ has an invariant coordinate summand and hence a rank-one
+direction preserving its zero spectrum, although the two operators have
+identical polynomial norms.
+
+\begin{lemma}[Locally invertible germs]\label{lem:germ}
+For quasinilpotent $S$ and any holomorphic germ $f$ at zero with $f'(0)\ne0$,
+$\operatorname{Lat}(f(S))=\operatorname{Lat}(S)$.
+\end{lemma}
+\begin{proof}
+Subtract $f(0)$, which leaves the lattice unchanged.
+The Taylor series defining $f(S)$ converges in norm by
+$\lim_k\|S^k\|^{1/k}=0$. This gives
+$\operatorname{Lat}(S)\subseteq\operatorname{Lat}(f(S))$.
+The local inverse germ $\psi$ exists, $f(S)$ is quasinilpotent by spectral
+mapping, and $\psi(f(S))=S$ by composition in holomorphic functional calculus.
+Applying the same norm-convergence argument gives the reverse inclusion.
+See also \cite{Contino} for shifted powers.
+\end{proof}
+
+Tcaciuc's Theorem 2.3 uses two distinct nonzero amplitudes in one direction
+for general quasinilpotents \cite{Tcaciuc}. The construction of $Q_*$ gives
+a negative answer on $\ell^2$ to his Question 1, and \eqref{eq:rankminimal}
+gives a positive answer to his Question 2 under the displayed growth
+condition. The project P000033, submitted by Jonathan Noel on 20 November
+2026, had already posted an AI-generated argument on $\ell^1$ awaiting independent
+verification \cite{Noel}. It uses the freedom in Sirotkin's modification of
+Read's construction to impose small powers and applies Hadamard factorization
+to eliminate the exceptional value \cite{Sirotkin,Noel}. Here the source of
+the power bounds is the Hilbert-space tower \cite{Anthropic}.
+Bra\v{c}i\v{c} and Kandi\'c \cite[Theorem 6.4]{Bracic} eliminate the
+exceptional nonzero amplitude for selected nilpotent rank-one directions
+of compact weighted shifts, using oddness and Picard's theorem.
+
+\section{Distance to the essentially seminormal operators}\label{sec:distance}
+
+Let $\pi$ denote the quotient map onto the Calkin algebra and put
+$D_Y=Y^*Y-YY^*$. Write
+\[
+ \mathcal H_+=\{Y:\pi(D_Y)\ge0\},\qquad
+ \mathcal H_-=\{Y:\pi(D_Y)\le0\},\qquad
+ \mathcal E=\mathcal H_+\cap\mathcal H_- .
+\]
+Thus $\mathcal E$ is the essentially normal class. Distances below are
+operator-norm distances in $\mathcal B(H)$, or in $\mathcal B(H^r)$ for
+a cyclic root. All three classes are norm closed and invariant under
+positive scalar multiplication.
+
+\subsection*{Two obstructions}
+For any noncompact quasinilpotent $Y$,
+$\operatorname{dist}(Y,\mathcal H_+\cup\mathcal H_-)>0$.
+Indeed $y=\pi(Y)\ne0$, yet $\sigma(y)\subseteq\{0\}$. If $y^*y\ge yy^*$,
+pass to a faithful unital representation and use $\|y^*\xi\|\le\|y\xi\|$.
+For unit $\xi$ and $a_n=\|y^n\xi\|$, Cauchy--Schwarz gives
+$a_n^2\le a_{n-1}\|y^*y^n\xi\|\le a_{n-1}a_{n+1}$.
+Thus $a_n\ge a_1^n$: for $a_1>0$ the consecutive ratios are nondecreasing,
+and $a_1=0$ is immediate. Taking suprema yields $\|y^n\|=\|y\|^n$,
+contradicting zero spectral radius \cite[Theorem 1]{Stampfli}. Applying
+the same argument to $y^*$ treats the reverse inequality; closedness gives
+the claimed separation. This applies in particular to every unmodified tower
+output by Theorem~\ref{thm:tower} and the invariant subspace theorem for
+compact operators \cite{Aronszajn}.
+
+The replication itself gives a further obstruction without a spectral-radius
+hypothesis. Let $\mathcal A$ be the norm closure of the increasing union of
+the amplified full matrix algebras in the tower.
+Each fixed matrix occurs on infinitely many orthogonal copies with the
+same norm. On these copies take a weakly null orthonormal sequence of
+maximizing vectors. Compact operators send it to zero in norm, so
+$\|\pi(\widehat A)\|=\|\widehat A\|$ for a finite-stage matrix $A$.
+By density, $\pi$ is isometric on $\mathcal A$. This unital UHF algebra
+has a faithful trace extending the compatible normalized matrix traces
+\cite{Glimm}. For every transitive tower limit $T$, $D_T\in\mathcal A$ and
+$D_T\ne0$, since normal operators on $H$ have a nontrivial invariant
+subspace. Its trace is zero. Thus neither sign of $D_T$ is positive,
+and the injective $*$-homomorphism $\pi|_{\mathcal A}$ reflects positivity.
+In particular $\|\pi(D_T)\|=\|D_T\|=:c>0$. For $Y\in\mathcal E$, the two
+product differences in the quotient give, with $\delta=\|\pi(T-Y)\|$,
+\[
+ c\le 2(\|\pi(T)\|+\|\pi(Y)\|)\delta
+   \le 4\|T\|\delta+2\delta^2.
+\]
+This yields the lower bound $\sqrt{\|T\|^2+c/2}-\|T\|$ for the distance
+to $\mathcal E$. The seminormal obstruction is independent of the
+invariant-subspace result for trace-class perturbations of subnormal
+operators in \cite{Guo}.
+
+\subsection*{The first block and its cyclic roots}
+If $(\xi_j)$ is a weakly null sequence of unit vectors and $Y\in\mathcal H_+$,
+the negative part of $D_Y$ is compact by continuous functional calculus.
+It follows that
+\[
+ \limsup_j\bigl(\|Y^*\xi_j\|-\|Y\xi_j\|\bigr)\le0.
+\]
+Indeed the positive part of the difference is bounded by the square root
+of the positive part of the corresponding difference of squared norms.
+The adjoint gives the statement for $\mathcal H_-$.
+
+Use the choices in Section~\ref{sec:tower}. Write $V=\widehat{aS_5}$,
+$a=1/800$, and $Q_*=X/\|X\|$ with $\|X-V\|\le\eta a$ and $0<\eta\le1/100$.
+Distinct copies of the last coordinate give weakly null unit vectors with
+$V\xi_j=0$ and $\|V^*\xi_j\|=a$. The preceding inequality and two
+applications of the triangle inequality yield $a\le2\|V-Y\|$ for
+$Y\in\mathcal H_+$. The first coordinate gives the same estimate
+for $\mathcal H_-$. Write $S_5=UP$, where $U$ closes the shift to a
+unitary cycle and $P$ projects onto the first four coordinates.
+Then $\|S_5-U/2\|=\|P-I/2\|=1/2$. Hence the distances of $V$ to
+$\mathcal E$ and to $\mathcal H_+\cup\mathcal H_-$ are both $a/2$.
+Perturbing and normalizing yields the lower bound
+$(1/2-\eta)/(1+\eta)$ and the upper bound $(1/2+\eta)/(1-\eta)$.
+
+There is also a direct upper bound. Any norm-one injective dense-range
+operator $Y$ has a unitary polar factor $U_Y$ and
+$\|Y-U_Y/2\|=\||Y|-I/2\|\le1/2$. The operators $Q_*$ and $Q_*^*$
+are injective (kernels or their orthogonal complements would give invariant
+subspaces), so $Q_*$ has dense range. In particular,
+\[
+ \frac{49}{101}\le
+ \operatorname{dist}(Q_*,\mathcal H_+\cup\mathcal H_-)
+ \le \operatorname{dist}(Q_*,\mathcal E)
+ \le \frac12 < \frac{17}{33}.
+\]
+Both distances tend to $1/2$ along a family of choices with $\eta\downarrow0$.
+
+Finally fix $r\ge2$ and let $W=W_r(Q_*)$. Both $Q_*$ and $Q_*^*$
+fail to be bounded below: either lower bound, together with dense range,
+would imply invertibility. There are weakly null unit sequences $x_j,y_j$
+with $Q_*x_j\to0$, $Q_*^*y_j\to0$. Indeed choose approximate null unit
+vectors, pass to a weakly converging subsequence, and use injectivity to
+identify its limit. On $(x_j,0,\ldots,0)$ we have $\|W\xi_j\|\to0$ and
+$\|W^*\xi_j\|=1$. On $(0,\ldots,0,y_j)$ the two roles reverse.
+The weak-sequence estimate gives a lower bound of $1/2$ to each seminormal
+class. The polar bound applies to $W$, which has norm one, is injective,
+and has dense range by its block formula. Therefore
+\[
+ \operatorname{dist}(W_r(Q_*),\mathcal H_+\cup\mathcal H_-)
+ =\operatorname{dist}(W_r(Q_*),\mathcal E)=\tfrac12 .
+\]
+For the finite-block approximants $B'_j$ of Section~\ref{sec:tower}, the
+difference $W_r(Q_*)-W_r(B'_j)$ has only its $(r,1)$ entry nonzero,
+so its singular values coincide with those of $Q_*-B'_j$.
+Each $W_r(B'_j)$ is an orthogonal sum of finite nilpotent blocks and
+has spectrum $\{0\}$ by $W_r(B'_j)^r=\operatorname{diag}(B'_j,\ldots,B'_j)$.
+Thus the prescribed envelopes also hold at each root, in particular at
+the reducible-square example $W_2(Q_*)$. This completes the proof of
+Theorem~\ref{thm:distance}.
+
+\section{Open problems for collaborative investigation}\label{sec:problems}
+
+\begin{problem}[All analytic germs on one base]\label{prob:germs}
+Is there a quasinilpotent $Y\in\mathcal B(\ell^2)$ for which $f(Y)$ is transitive for every nonconstant holomorphic germ $f$ at zero? In particular, can all $Y^k$, $k\ge1$, be transitive on this same space?
+\end{problem}
+Gallardo-Guti\'errez and Read obtained the analytic-germ conclusion on $\ell^1$ \cite{Gallardo}. In the Hilbert-space construction of Section~\ref{sec:roots} one base works for all roots, with the operator $W_r$ changing with $r$. Lemma~\ref{lem:germ} treats a germ with nonzero derivative. More generally one may write $f(z)-f(0)=(zu(z))^k$, $u(0)\ne0$, by taking a local $k$th root of the invertible factor. When $k\ge2$, transitivity of $Yu(Y)$ leaves a powers question.
+
+The finite-level obstruction already occurs at $k=2$. In the notation of Section~\ref{sec:tower}, $S^{i+dj}[e]_0=\varepsilon^j x^i y^j[e]_0$ for $0\le i<d$, $0\le j<D$. Each factor $y$ advances at most one slot. Thus only $j=D-1$ can contribute to the last slot, and among these terms at most $\lceil d/2\rceil$ have even exponent. For $d\ge2$ this is less than the slot dimension $d$. The even polynomial orbit of $[e]_0$ therefore misses a nonzero functional on that slot. The next embedding places a vector at both endpoints. Whether mixing these two copies across levels can restore the missing reach estimate is open here.
+
+\begin{problem}[Positive exponential type]\label{prob:type}
+Does there exist a transitive quasinilpotent $S\in\mathcal B(\ell^2)$ whose resolvent $z\mapsto(I-zS)^{-1}$ has order one and finite positive exponential type, together with a rank-one $F\ne0$ such that $S+F$ is quasinilpotent?
+\end{problem}
+This asks for a counterexample to Tcaciuc's Question~2 \cite{Tcaciuc} at the endpoint of Theorem~\ref{thm:rank}. For a nonconstant entire function with maximum modulus $M(R)$, its order is $\limsup_{R\to\infty}\log\log M(R)/\log R$; at order one its type is $\limsup_{R\to\infty}\log M(R)/R$. Use the operator norm for the resolvent.
+
+There is a necessary and sufficient moment condition throughout the range of resolvent orders strictly below two. Suppose $S$ is transitive and quasinilpotent, $Fh=\varphi(h)u\ne0$, and put $t=\varphi(u)$. The factorization in Section~\ref{sec:rank} gives $\sigma(S+F)=\{0\}$ exactly when $1-g$ has no zero. A zero-free entire function of order $<2$ is the exponential of a polynomial of degree at most one, by Hadamard factorization. Here $(1-g)(0)=1$ and $(1-g)'(0)=-t$. Consequently the zero-free condition is equivalent to
+\[
+ 1-g(z)=e^{-tz},\qquad
+ \varphi(S^n u)=\frac{(-1)^n t^{n+1}}{(n+1)!}\quad(n\ge0).
+\]
+Transitivity forces $g$ to be transcendental, so $t\ne0$. The converse follows by summing the series. In particular, a nilpotent rank-one direction, for which $t=0$, cannot preserve quasinilpotency in this order range.
+
+For proposed $S,u,t$ with $u\ne0\ne t$, existence of $\varphi$ is equivalent to a uniform estimate over all polynomials $p(z)=\sum_n p_nz^n$:
+\[
+ \left|\sum_n p_n\,\frac{(-1)^nt^{n+1}}{(n+1)!}\right|
+      \le C\|p(S)u\|.
+\]
+Such a bound defines a bounded functional on the dense polynomial orbit and hence on $H$; evaluation at $p=1$ fixes its value at $u$. Matching finitely many moments at each stage leaves the uniform bound to be proved.
+
+\begin{problem}[Nonsingleton spectrum]\label{prob:spectrum}
+Does there exist a bounded transitive operator on complex $\ell^2$ whose spectrum contains at least two points? Can the spectrum be a closed disk of positive radius?
+\end{problem}
+The spectrum would have to be connected: a separated spectral component produces a nontrivial Riesz projection commuting with the operator. Halmos discussed the possible singleton spectrum of transitive operators in \cite[Section~4]{HalmosQT}. Theorem~\ref{thm:tower} rules out a nonsingleton spectrum for the specific unshifted replication scheme of \cite{Anthropic}, even at the largest allowed link parameters. A scalar translate still has singleton spectrum. The proof uses the link matrices, the multiplier identities and the recursive error budget. It gives no obstruction for arbitrary norm limits of nilpotents satisfying different estimates.
+
+\section{Provenance, AI disclosure, and no-authorship statement}\label{sec:provenance}
+All mathematical derivations, parameter schedules and prose in this manuscript were generated and cross-checked by large language models. The human initiator, Dialectics (\sourcelink{https://github.com/DialecTics123}{\texttt{@DialecTics123}}), posed the high-level follow-up questions, relayed review prompts between agents, and directed the open release. Codex developed the operator constructions, carried out the estimates and wrote the manuscript; Gemini performed independent mathematical audits, literature searches and alternative proof checks (including the initial intrinsic spectral estimate, later simplified by Codex via tensor factorization). Importantly, the initiator is \emph{not} a specialist in operator theory or functional analysis and has \emph{not} independently read through and verified every technical step by hand. While separate AI agents recomputed the arguments, these checks do not substitute for human specialist peer review or formal machine verification; Theorems~\ref{thm:roots}--\ref{thm:distance} should therefore be treated strictly as proposed proofs until audited by domain experts or formalized in Lean~4.
+
+The initiator does \emph{not} claim this manuscript as a personal scholarly achievement, asserts \emph{no claim of personal authorship, co-authorship or academic priority}, and will not submit this unverified draft to peer-reviewed journals so as not to burden editorial and refereeing queues. Instead, the draft is released openly at \sourcelink{https://github.com/DialecTics123/isp-hilbert-perturbations}{\texttt{github.com/}\allowbreak\texttt{DialecTics123/}\allowbreak\texttt{isp-hilbert-perturbations}} under Creative Commons Attribution~4.0 International (CC~BY~4.0) as raw research material for the mathematical community. Any operator theorist, early-career researcher, doctoral student or collaborative formalization group (for instance via \emph{Proofs and People}) is welcome to audit, simplify, correct, formalize in Lean~4 or extend any part of this manuscript---including Problems~\ref{prob:germs}--\ref{prob:spectrum}---and to publish the resulting human-verified scholarship under the authorship of the human researchers who perform that work, without listing Dialectics (\texttt{@DialecTics123}) as a co-author. An honest provenance and AI-involvement acknowledgement citing this public repository and its upstream sources suffices.
+
+The upstream mathematical foundation is the v1 paper by Claude (Anthropic) \cite{Anthropic}, accompanied by a public Lean~4 development \cite{Lean} for the original existence theorem. The interaction between its concrete link matrix and our spectral estimates is essential to Theorem~\ref{thm:tower}. The analytic rank-one argument also draws on Tcaciuc, Sirotkin and the separately posted $\ell^1$ project \cite{Tcaciuc,Sirotkin,Noel}. Independent proofs, counterexamples and formal checks of the numbered statements are warmly invited.
+
+
+\begingroup\catcode35=12\relax
+\begin{thebibliography}{99}
+\bibitem{Anthropic} Claude (Anthropic), \sourcelink{https://hexagonmath.org/2612.00240v1}{\emph{A counterexample to the invariant subspace problem on $\ell^2$}}, Hexagon 2612.00240v1 (2 December 2026), 5 pp.
+\bibitem{Lean} Anthropic, \sourcelink{https://github.com/anthropics/formal-math/tree/main/isp-hilbert-spaces}{\emph{The Lean 4 development for the invariant subspace problem on Hilbert space}}, \texttt{formal-math/}\allowbreak\texttt{isp-hilbert-spaces}, including \texttt{Statement.lean} and \texttt{DEVIATIONS.md} (2026).
+\bibitem{Ansari} S. I. Ansari, \sourcelink{https://doi.org/10.1006/jfan.1995.1036}{\emph{Hypercyclic and cyclic vectors}}, J. Funct. Anal. 128 (1995), 374--383.
+\bibitem{Aronszajn} N. Aronszajn and K. T. Smith, \sourcelink{https://doi.org/10.2307/1969637}{\emph{Invariant subspaces of completely continuous operators}}, Ann. of Math. (2) 60 (1954), 345--350.
+\bibitem{Bracic} J. Bračič and M. Kandić, \sourcelink{https://arxiv.org/abs/2611.12208v1}{\emph{On operators with many spectral components}}, arXiv:2611.12208v1 (2026), Section 6.
+\bibitem{Contino} M. Contino and E. A. Gallardo-Gutiérrez, \sourcelink{https://doi.org/10.1112/blms.13159}{\emph{A note on a Halmos problem}}, Bull. Lond. Math. Soc. 56 (2024), 3681--3688.
+\bibitem{FJKP} C. Foiaş, I. B. Jung, E. Ko and C. Pearcy, \sourcelink{https://doi.org/10.1512/iumj.2007.56.2948}{\emph{Transitive operators and a problem of Halmos}}, Indiana Univ. Math. J. 56 (2007), 119--133.
+\bibitem{Gallardo} E. A. Gallardo-Gutiérrez and C. J. Read, \sourcelink{https://doi.org/10.1112/plms.12194}{\emph{Operators having no non-trivial closed invariant subspaces on $\ell^1$: a step further}}, Proc. Lond. Math. Soc. (3) 118 (2019), 649--674.
+\bibitem{Glimm} J. G. Glimm, \sourcelink{https://doi.org/10.1090/S0002-9947-1960-0112057-5}{\emph{On a certain class of operator algebras}}, Trans. Amer. Math. Soc. 95 (1960), 318--340.
+\bibitem{Guo} K. Guo, C. Jiang, P. Wang and Z. Zhu, \sourcelink{https://arxiv.org/abs/2611.28933v1}{\emph{Invariant subspace problem for trace-class perturbations of subnormal operators}}, arXiv:2611.28933v1 (2026).
+\bibitem{HalmosQT} P. R. Halmos, \sourcelink{https://acta.bibl.u-szeged.hu/14196/1/math_029_fasc_003_004_283-293.pdf}{\emph{Quasitriangular operators}}, Acta Sci. Math. (Szeged) 29 (1968), 283--293.
+\bibitem{Halmos} P. R. Halmos, \sourcelink{https://doi.org/10.1090/S0002-9904-1970-12502-2}{\emph{Ten problems in Hilbert space}}, Bull. Amer. Math. Soc. 76 (1970), 887--934.
+\bibitem{Kitai} C. Kitai, \emph{Invariant closed sets for linear operators}, Ph.D. thesis, University of Toronto (1982).
+\bibitem{Noel} Proofs and People, project P000033, \sourcelink{https://proofsandpeople.org/#P000033}{\emph{A negative answer to Tcaciuc's rank-one perturbation question}}, AI-generated manuscript submitted by Jonathan Noel, 20 November 2026.
+\bibitem{Read} C. J. Read, \sourcelink{https://doi.org/10.1112/jlms/s2-34.2.335}{\emph{A short proof concerning the invariant subspace problem}}, J. London Math. Soc. (2) 34 (1986), 335--348.
+\bibitem{Sirotkin} G. Sirotkin, \sourcelink{https://jot.theta.ro/jot/archive/2006-055-001/2006-055-001-007.pdf}{\emph{A modification of Read's transitive operator}}, J. Operator Theory 55 (2006), 153--167.
+\bibitem{Stampfli} J. G. Stampfli, \sourcelink{https://doi.org/10.2140/pjm.1962.12.1453}{\emph{Hyponormal operators}}, Pacific J. Math. 12 (1962), 1453--1458.
+\bibitem{Tcaciuc} A. Tcaciuc, \sourcelink{https://doi.org/10.1016/j.jmaa.2019.04.026}{\emph{On quasinilpotent operators and the invariant subspace problem}}, J. Math. Anal. Appl. 477 (2019), 187--195.
+\bibitem{Troitsky} V. G. Troitsky, \sourcelink{https://doi.org/10.1090/S0002-9939-99-05176-X}{\emph{Lomonosov's theorem cannot be extended to chains of four operators}}, Proc. Amer. Math. Soc. 128 (2000), 521--525.
+\bibitem{Voiculescu} D. Voiculescu, \sourcelink{https://jot.theta.ro/jot/archive/1979-002-001/1979-002-001-001.html}{\emph{Some results on norm-ideal perturbations of Hilbert space operators}}, J. Operator Theory 2 (1979), 3--37.
+\end{thebibliography}
+\endgroup
+\end{document}
